@@ -1,8 +1,8 @@
 variable,included,excluded,test,p
-n,2080,2236,-,-
-% pathogenic,59.0,45.3,chi2,3.20e-19
-median protein length (aa),976,2839,Mann-Whitney,0.00e+00
-mean review stars,1.68,1.59,Mann-Whitney,1.15e-04
-% tumour suppressor,83.1,89.0,chi2,1.82e-08
-median evaluation year,2024,2025,Mann-Whitney,1.08e-01
-genes represented,17,24,-,-
+n,2307,2009,-,-
+% pathogenic,58.3,44.5,chi2,1.44e-19
+median protein length (aa),1164,2843,Mann-Whitney,7.73e-294
+mean review stars,1.69,1.57,Mann-Whitney,1.88e-07
+% tumour suppressor,84.8,87.8,chi2,5.53e-03
+median evaluation year,2024,2025,Mann-Whitney,4.00e-03
+genes represented,18,24,-,-

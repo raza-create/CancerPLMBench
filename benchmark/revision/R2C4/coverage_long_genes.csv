@@ -1,0 +1,9 @@
+gene,version,n,REVEL,CADD,SIFT,PolyPhen-2,EVE,AlphaMissense,SaProt
+BRCA2,submitted,697,40.3,40.3,40.3,0.0,0.0,0.0,0.0
+BRCA2,corrected,697,99.3,99.3,99.3,0.0,0.0,98.6,0.0
+ATM,submitted,234,50.4,50.4,50.4,50.4,41.9,0.0,0.0
+ATM,corrected,234,99.6,100.0,99.6,99.6,85.9,98.3,0.0
+APC,submitted,89,48.3,48.3,48.3,48.3,40.4,0.0,0.0
+APC,corrected,89,100.0,100.0,100.0,100.0,80.9,100.0,0.0
+NF1,submitted,469,49.0,49.5,49.0,48.4,44.3,0.0,17.3
+NF1,corrected,469,99.1,99.1,99.1,99.1,87.6,98.1,17.3

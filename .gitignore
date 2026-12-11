@@ -1,39 +1,16 @@
-# Deny everything by default
-*
-!*/
-
-# Allow the verification/analysis scripts
-!/step*.py
-!/benchmark/scripts/step1[8-9]*.py
-!/benchmark/scripts/step[2-3][0-9]*.py
-
-# Allow all result CSVs (verified small: 13M total)
-!/benchmark/results/*.csv
-
-# Allow sequence data needed for scoring reproducibility
-
-# Allow the manuscript
-!/manuscript/
-!/manuscript/**
-
-# Allow top-level docs
-!/README.md
-!/LICENSE
-!/.gitignore
-
-# Explicitly re-block the large/reproducible-from-source files even if a
-# rule above would have caught them (belt and suspenders)
-benchmark/results/*.json
-benchmark/results/*.npz
-benchmark/results/saprot_compact/
+__pycache__/
+*.pyc
+*.gz
+*.zip
+*.json
+*.log
+*.pt
+*.pth
+*.npz
+benchmark/results_submitted/
+benchmark/data/*
+!benchmark/data/sequences/
+!benchmark/data/sequences_fixed/
 data/structures/
 data/alignments/
 data/msa/
-*.gz
-*.pt
-*.pth
-benchmark/data/*
-!benchmark/data/sequences/
-!benchmark/data/sequences/**
-!benchmark/data/sequences_fixed/
-!benchmark/data/sequences_fixed/**

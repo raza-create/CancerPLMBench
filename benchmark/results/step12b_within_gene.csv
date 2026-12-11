@@ -1,35 +1,35 @@
-method,family,n_genes,median_drop,p,bh_q,sig_bh,WARNING
-AlphaMissense,supervised,14,0.0211066341829084,0.1519561857434105,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-SaProt,unsupervised,15,0.0115562403697998,0.5936182407945829,0.7762700071929162,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-ESM-2 650M,unsupervised,18,0.0130515325912808,0.2462081909179687,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-ESM-2 150M,unsupervised,18,-0.0140566779027651,0.4422988891601562,0.7762700071929162,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-ESM-1v,unsupervised,18,-0.0135481364404131,0.5540338584644351,0.7762700071929162,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-REVEL,supervised,17,0.0122763685997951,0.3066241230648338,0.621793657033224,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-CADD,supervised,17,-0.0460069444444445,0.1476602555616499,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-SIFT,unsupervised,17,-0.0260416666666666,0.191446403570508,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-PolyPhen-2,supervised,16,-0.0016007621189405,0.9749599188317098,1.0,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-EVE,unsupervised,14,-0.002546540217773,0.8613042569883052,0.9446562818581411,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-bayesdel_add_af,supervised,14,0.0055247761497762,0.11585149752593,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-bayesdel_no_af,supervised,14,-0.0053610924212096,0.700703412251682,0.8823672598724884,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-clinpred,supervised,14,-0.0013020833333333,0.5524933360016062,0.7762700071929162,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-deogen2,supervised,13,0.0179258241758242,0.243896484375,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-esm1b,unsupervised,13,0.0,0.8310546875,0.9418619791666667,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-fathmm,unsupervised,14,-0.040867038054538,0.172607421875,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-gmvp,supervised,14,0.0189117246932089,0.248863874937922,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-list_s2,supervised,13,-0.0761278195488721,0.2734375,0.6197916666666666,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-m_cap,supervised,14,-0.0029878738685556,1.0,1.0,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-metalr,supervised,14,-0.0425375975773256,0.248863874937922,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-metarnn,supervised,14,0.0083333333333333,0.1960509634811064,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-metasvm,supervised,14,-0.0410540239487607,0.310896828516612,0.621793657033224,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-mpc,supervised,13,0.0005913709811758,0.892578125,0.9483642578125,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-mutationassessor,supervised,13,0.0156452866130286,0.587890625,0.7762700071929162,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-mutformer,supervised,14,0.0263121746674377,0.1579393105001303,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-mutpred,supervised,14,0.0358329442888266,0.153076171875,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-mvp,supervised,14,0.0120250120250119,0.2412109375,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-phactboost,supervised,13,0.0,0.4697265625,0.7762700071929162,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-primateai,supervised,14,0.026285333572883,0.463134765625,0.7762700071929162,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-provean,unsupervised,14,-0.0091200216979175,0.5830078125,0.7762700071929162,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-sift4g,unsupervised,14,-0.0160854995072211,0.5416259765625,0.7762700071929162,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-varity_er,supervised,13,0.0023148148148147,0.786865234375,0.9225316540948276,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-varity_r,supervised,13,-0.001736111111111,0.786865234375,0.9225316540948276,False,per-method tests all non-significant; family-level p=0.029 uncorrected
-vest4,supervised,14,0.0169717877791627,0.2412109375,0.6043836962778106,False,per-method tests all non-significant; family-level p=0.029 uncorrected
+method,family,n_genes,median_drop,p
+AlphaMissense,supervised,17,0.01953125,0.21460188629190957
+SaProt,unsupervised,15,0.011556240369799853,0.5936182407945829
+ESM-2 650M,unsupervised,18,0.013051532591280834,0.24620819091796875
+ESM-2 150M,unsupervised,18,-0.014056677902765158,0.44229888916015625
+ESM-1v,unsupervised,18,-0.013548136440413139,0.5540338584644351
+REVEL,supervised,18,0.0,0.35189835096211797
+CADD,supervised,18,0.001953125,0.6791156892928161
+SIFT,unsupervised,18,-0.01041666666666663,0.32587002429697964
+PolyPhen-2,supervised,17,-0.003201524237881115,0.8647045760375567
+EVE,unsupervised,14,0.006249999999999978,0.7531523647659145
+bayesdel_add_af,supervised,18,0.0026380634431482086,0.03304694365260125
+bayesdel_no_af,supervised,18,0.0,0.8647045760375567
+clinpred,supervised,18,0.0,0.3634879469815159
+deogen2,supervised,16,0.014928243364351612,0.14385986328125
+esm1b,unsupervised,17,-0.00520833333333337,0.8647045760375567
+fathmm,unsupervised,18,-0.00832814536224663,0.5227810104666994
+gmvp,supervised,18,0.01858103686252116,0.12392922503869737
+list_s2,supervised,17,-0.029079347079444817,0.352874755859375
+m_cap,supervised,18,0.0071156887025149995,0.44229888916015625
+metalr,supervised,18,-0.02972424906769927,0.5014474714870738
+metarnn,supervised,18,0.003912566412566432,0.1094211588192293
+metasvm,supervised,18,-0.03432288362694552,0.39424586721077726
+mpc,supervised,16,-0.007199905338336199,0.49542236328125
+mutationassessor,supervised,16,0.004756469984678713,0.979949951171875
+mutformer,supervised,18,0.0068898337202141224,0.40804420568711997
+mutpred,supervised,16,0.0306664332399626,0.083251953125
+mvp,supervised,18,0.00209235209235209,0.39273834228515625
+phactboost,supervised,16,0.001953125,0.15781136896845493
+primateai,supervised,18,0.009090909090909094,0.32472991943359375
+provean,unsupervised,18,-0.0033916083916084028,0.932281494140625
+sift4g,unsupervised,18,-0.0057474415204678,0.39273834228515625
+varity_er,supervised,16,0.008895502645502595,0.19144640357050802
+varity_r,supervised,16,0.0071428571428571175,0.3066241230648338
+vest4,supervised,18,0.015980809480906022,0.14879179284657834

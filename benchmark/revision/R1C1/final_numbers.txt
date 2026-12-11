@@ -1,0 +1,788 @@
+### step07c error
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/raza/p53_family_analysis/step07c_reconcile.py", line 159, in <module>
+    if __name__=="__main__": main()
+                             ^^^^^^
+  File "/home/raza/p53_family_analysis/step07c_reconcile.py", line 141, in main
+    s=mm[c].values; yy=mm.label.values
+      ~~^^^
+  File "/usr/lib/python3/dist-packages/pandas/core/frame.py", line 3893, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pandas/core/indexes/base.py", line 3798, in get_loc
+    raise KeyError(key) from err
+KeyError: 'prott5_cosine_dist'
+
+### per-gene coverage + retention (Table 1 / S2, final)
+                AM  SaProt  REVEL   E650   CADD   SIFT   PPH2   E150  ESM1v   EVE    n    P   len  ret%
+target_gene                                                                                            
+BRCA2         98.6     0.0   99.3  100.0   99.3   99.3    0.0  100.0  100.0   0.0  697  113  3418   0.0
+ATM           98.3     0.0   99.6  100.0  100.0   99.6   99.6  100.0  100.0  85.9  234   93  3056   0.0
+APC          100.0     0.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0  80.9   89   22  2843   0.0
+NF1           98.1    17.3   99.1  100.0   99.1   99.1   99.1  100.0  100.0  87.6  469  415  2839  15.1
+BRCA1         98.8   100.0   99.7  100.0   99.7   99.7   99.7  100.0  100.0  94.5  583  212  1863  93.7
+TSC2          99.0   100.0   99.7  100.0   99.7   99.7   99.7  100.0  100.0  87.8  385  182  1807  87.8
+ALK          100.0   100.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0   0.0   90   16  1620   0.0
+MET           98.8   100.0   98.8  100.0   98.8   98.8   98.8  100.0  100.0  87.5   80   12  1390  87.5
+ERBB2         96.8   100.0   96.8  100.0   96.8   96.8   96.8  100.0  100.0   0.0   31   12  1255   0.0
+EGFR          98.3   100.0   98.3  100.0   98.3   98.3   98.3  100.0  100.0  73.3   60   17  1210  73.3
+TSC1         100.0   100.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0  92.9   99   21  1164  92.9
+RET           97.3   100.0   98.2  100.0   98.2   98.2   98.2  100.0  100.0  91.9  111   66  1114  91.9
+KIT          100.0   100.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0  96.2   52   30   976  96.2
+RB1           97.7   100.0   98.8  100.0   98.8   98.8   98.8  100.0  100.0  75.6   86   41   928  75.6
+BRAF          99.1   100.0   99.1  100.0   99.1   36.8   99.1  100.0  100.0  86.8  114  102   766  28.1
+TP63          96.7   100.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0  94.6   92   81   680  94.6
+WT1            0.0     1.4  100.0  100.0  100.0  100.0   68.1  100.0  100.0   0.0   72   51   522   0.0
+MYCN         100.0   100.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0  95.5   22   12   464  95.5
+STK11         98.1   100.0   98.1  100.0   98.1   98.1   98.1  100.0  100.0  82.7   52   41   433  82.7
+PTEN          97.2   100.0   99.2  100.0   99.2   99.2   99.2  100.0  100.0  97.2  246  239   403  95.1
+TP53          99.2   100.0   99.2  100.0   99.2   99.2   99.2  100.0  100.0  92.2  373  228   393  92.2
+VHL          100.0   100.0  100.0  100.0  100.0   73.1  100.0  100.0  100.0  92.2  193  168   213  66.8
+HRAS          94.6   100.0   94.6  100.0   94.6   94.6   94.6  100.0  100.0  86.5   37   30   189  86.5
+CDKN2A        98.0   100.0   98.0  100.0   98.0   98.0   98.0  100.0  100.0  14.3   49   36   156  14.3
+
+### STEP17 verification
+[2] SHARED-SUBSET RANKING (Step 2 / Step 9)
+    fully-shared n (expect 2080)                     2307.0000  vs 2080.0000  *** MISMATCH
+    shared genes (expect 17)                           18.0000  vs   17.0000  *** MISMATCH
+    method                    recomputed   submitted
+      AlphaMissense                                     0.9762  vs    0.9750  OK
+      SaProt                                            0.9482  vs    0.9470  OK
+      REVEL                                             0.9466  vs    0.9400  *** MISMATCH
+      ESM-2 650M                                        0.9325  vs    0.9310  OK
+      CADD                                              0.9234  vs    0.8850  *** MISMATCH
+      SIFT                                              0.8770  vs    0.8650  *** MISMATCH
+      PolyPhen-2                                        0.8645  vs    0.8480  *** MISMATCH
+      ESM-2 150M                                        0.8456  vs    0.8470  OK
+      ESM-1v                                            0.8275  vs    0.8380  *** MISMATCH
+      EVE                                               0.8541  vs    0.8360  *** MISMATCH
+
+[3] GENE-CLUSTER BOOTSTRAP (Step 2)
+    method                   AUC           gene 95% CI    width
+    AlphaMissense         0.9762    [0.962, 0.987]   0.0252
+    SaProt                0.9482    [0.915, 0.967]   0.0523
+    REVEL                 0.9466    [0.926, 0.973]   0.0464
+    ESM-2 650M            0.9325    [0.897, 0.960]   0.0627
+    CADD                  0.9234    [0.862, 0.966]   0.1039
+    SIFT                  0.8770    [0.850, 0.938]   0.0880
+    PolyPhen-2            0.8645    [0.815, 0.917]   0.1024
+    ESM-2 150M            0.8456    [0.761, 0.909]   0.1483
+    ESM-1v                0.8275    [0.706, 0.923]   0.2162
+    EVE                   0.8541    [0.806, 0.920]   0.1145
+
+    SaProt - ESM-2 650M: CI [-0.0018, +0.0398]  crosses zero = True
+    (retraction of the SaProt>ESM-2 claim requires crosses zero = True)
+
+[4] DISORDER ANALYSIS - RECONCILING TWO VARIANT SETS
+    Step 6g used 294 pairs / 15 genes (112 disordered pathogenic).
+    Step 13d used 494 pairs / 24 sets (247 disordered pathogenic).
+    They differ because WT1 was excluded and genes were added between
+    runs. Recomputing from the CURRENT master table:
+    structurally annotated: 5734  genes=20
+    disordered: n=1077 P=247 B=830
+    ordered:    n=3626 P=3290 B=336
+    matched pair sets: 24  total pairs: 494
+
+    key methods, recomputed:
+    method                   drop    CI_lo    CI_hi
+    SaProt                +0.1246  +0.1077  +0.1398
+    ESM-2 650M            +0.1276  +0.1080  +0.1454
+    AlphaMissense         +0.0303  +0.0195  +0.0414
+    MutationAssessor      +0.1865  +0.1578  +0.2178
+
+    => REPORT THESE VALUES. They come from the current master table
+       with WT1 excluded and all genes present. Step 6g's numbers were
+       computed on a smaller intermediate set and are superseded.
+
+[5] COVERAGE BIAS (Step 9)
+    % pathogenic included (expect 59.0)                58.3442  vs   59.0000  *** MISMATCH
+    % pathogenic excluded (expect 45.3)                44.4998  vs   45.3000  *** MISMATCH
+    median length included (expect 976)              1164.0000  vs  976.0000  *** MISMATCH
+    median length excluded (expect 2839)             2843.0000  vs 2839.0000  OK
+    genes absent from shared subset: ['ALK', 'APC', 'ATM', 'BRCA2', 'ERBB2', 'WT1']
+    n genes lost (expect 7)                             6.0000  vs    7.0000  *** MISMATCH
+
+[6] VERIFICATION VERDICT
+
+### STEP02_gene_aware_report
+         TP53         1963 AlphaMissense SaProt  REVEL            SaProt
+         TP63         2220 AlphaMissense SaProt  REVEL            SaProt
+         TSC1         2215 AlphaMissense SaProt  REVEL            SaProt
+         TSC2         1969 AlphaMissense SaProt  REVEL            SaProt
+          VHL         2178 AlphaMissense SaProt  REVEL            SaProt
+
+  top-1 counts: {'AlphaMissense': 18}
+  best-unsupervised counts: {'SaProt': 18}
+
+[6] PER-GENE PAIRED WILCOXON (unit of analysis = gene)
+            view               comparison  n_genes  median_delta  wins  losses  wilcoxon_p
+     V2_shared10  AlphaMissense vs SaProt       10       0.03866     8       2     0.01953
+     V2_shared10          SaProt vs REVEL       10      -0.03417     3       7     0.08398
+     V2_shared10     SaProt vs ESM-2 650M       10      -0.00786     4       6     0.69531
+     V2_shared10      REVEL vs ESM-2 650M       10       0.05121     8       2     0.01953
+     V2_shared10 ESM-2 650M vs ESM-2 150M       10       0.06627    10       0     0.00195
+     V2_shared10   AlphaMissense vs REVEL       10       0.00659     7       3     0.27539
+V3_esm_all_genes ESM-2 650M vs ESM-2 150M       22       0.06694    20       2     0.00001
+V3_esm_all_genes     ESM-2 650M vs ESM-1v       22       0.05266    17       5     0.00167
+V3_esm_all_genes     ESM-2 150M vs ESM-1v       22      -0.00536    11      11     0.61015
+
+[7] ONCOGENE vs TUMOUR SUPPRESSOR
+
+  V2_shared10
+    Oncogene: n=351 genes=7 P=190 B=161
+    Tumor suppressor: n=1956 genes=11 P=1156 B=800
+       method  auc_ONC  n_ONC  auc_TSG  n_TSG  diff_TSG_minus_ONC
+AlphaMissense   0.9818    351   0.9755   1956             -0.0063
+       SaProt   0.9225    351   0.9529   1956              0.0305
+        REVEL   0.9880    351   0.9430   1956             -0.0450
+   ESM-2 650M   0.8704    351   0.9432   1956              0.0728
+         CADD   0.9576    351   0.9170   1956             -0.0406
+         SIFT   0.9403    351   0.8658   1956             -0.0744
+   PolyPhen-2   0.9396    351   0.8519   1956             -0.0877
+   ESM-2 150M   0.7983    351   0.8533   1956              0.0551
+       ESM-1v   0.8233    351   0.8293   1956              0.0060
+          EVE   0.9390    351   0.8380   1956             -0.1010
+    per-gene AUC AlphaMissense  TSG median=0.968 (n=6)  ONC median=0.985 (n=4)  MW p=0.114
+    per-gene AUC SaProt         TSG median=0.927 (n=6)  ONC median=0.927 (n=4)  MW p=0.914
+    per-gene AUC REVEL          TSG median=0.946 (n=6)  ONC median=0.990 (n=4)  MW p=0.038
+    per-gene AUC ESM-2 650M     TSG median=0.902 (n=6)  ONC median=0.850 (n=4)  MW p=0.114
+    per-gene AUC CADD           TSG median=0.929 (n=6)  ONC median=0.978 (n=4)  MW p=0.114
+    per-gene AUC SIFT           TSG median=0.896 (n=6)  ONC median=0.966 (n=4)  MW p=0.038
+    per-gene AUC PolyPhen-2     TSG median=0.899 (n=6)  ONC median=0.988 (n=4)  MW p=0.038
+    per-gene AUC ESM-2 150M     TSG median=0.836 (n=6)  ONC median=0.762 (n=4)  MW p=1.000
+    per-gene AUC ESM-1v         TSG median=0.868 (n=6)  ONC median=0.844 (n=4)  MW p=0.476
+    per-gene AUC EVE            TSG median=0.944 (n=6)  ONC median=0.971 (n=4)  MW p=0.257
+
+  V3_esm_all_genes
+    Oncogene: n=597 genes=9 P=297 B=300
+    Tumor suppressor: n=3719 genes=15 P=1943 B=1776
+    method  auc_ONC  n_ONC  auc_TSG  n_TSG  diff_TSG_minus_ONC
+ESM-2 650M   0.8956    597   0.9195   3719              0.0239
+ESM-2 150M   0.8151    597   0.8172   3719              0.0021
+    ESM-1v   0.8707    597   0.7662   3719             -0.1045
+    per-gene AUC ESM-2 650M     TSG median=0.905 (n=14)  ONC median=0.912 (n=8)  MW p=0.868
+    per-gene AUC ESM-2 150M     TSG median=0.847 (n=14)  ONC median=0.847 (n=8)  MW p=0.815
+    per-gene AUC ESM-1v         TSG median=0.833 (n=14)  ONC median=0.951 (n=8)  MW p=0.145
+
+WROTE: step02_*.csv
+
+### STEP09_coverage_bias_report
+      SIFT             96.5%
+      PolyPhen-2       82.8%
+      ESM-2 150M      100.0%
+      ESM-1v          100.0%
+      EVE              70.6%
+
+[3] WHAT PREDICTS EXCLUSION?
+    Spearman(protein length, % retained): rho=-0.348 p=0.0953 n=24
+    Spearman(n variants, % retained):     rho=-0.001 p=0.9968
+
+    genes above the AlphaFold 2,700-aa cap: ['APC', 'ATM', 'BRCA2', 'NF1']
+      mean retention 3.8% vs 67.7% for the rest
+
+    variant-level logistic-style check (exclusion vs length decile):
+      quintile 1: median length 393 aa, retained 83.1%, n=898
+      quintile 2: median length 928 aa, retained 69.6%, n=871
+      quintile 3: median length 1863 aa, retained 83.6%, n=1058
+      quintile 4: median length 2839 aa, retained 9.0%, n=792
+      quintile 5: median length 3418 aa, retained 0.0%, n=697
+
+[4] DOES THE EXCLUSION CHANGE CONCLUSIONS?
+    Compare each method on the shared subset vs its own native coverage.
+    method           n_native  AUC_native  n_shared  AUC_shared     diff
+    AlphaMissense        4184       0.969      2307       0.976   +0.007
+    SaProt               2837       0.939      2307       0.948   +0.009
+    REVEL                4287       0.930      2307       0.947   +0.017
+    ESM-2 650M           4316       0.916      2307       0.932   +0.016
+    CADD                 4288       0.934      2307       0.923   -0.010
+    SIFT                 4164       0.868      2307       0.877   +0.009
+    PolyPhen-2           3572       0.867      2307       0.865   -0.003
+    ESM-2 150M           4316       0.817      2307       0.846   +0.028
+    ESM-1v               4316       0.778      2307       0.827   +0.049
+    EVE                  3046       0.851      2307       0.854   +0.003
+
+    median difference: +0.0090  (8/10 higher on shared subset)
+    Wilcoxon across methods: p=0.0371
+    => The shared subset systematically INFLATES apparent accuracy.
+
+    ranking on native coverage: AlphaMissense > SaProt > CADD > REVEL > ESM-2 650M
+    ranking on shared subset:   AlphaMissense > SaProt > REVEL > ESM-2 650M > CADD
+    rank correlation: rho=0.964 p=0.0000
+
+[5] COVERAGE FIGURE
+    wrote step09_coverage_figure.png and .pdf
+
+[6] MANUSCRIPT TEXT
+------------------------------------------------------------------------------
+  Of 4316 labelled variants, 2307 (53.5%) received scores from all ten methods.
+  This subset was not representative: it contained 58.3% pathogenic variants versus 44.5% among excluded variants (chi2 p=1.4e-19),
+  and median protein length 1164 aa versus 2843 aa (p=7.7e-294). Score availability
+  correlated with protein length across genes (Spearman rho=-0.35, p=0.095); the four genes exceeding the AlphaFold 2,700-residue
+  monomer limit retained 4% of their variants.
+  6 of 24 genes contributed no variants to the shared subset.
+  Because these are among the largest tumour suppressors and carry a high
+  clinical VUS burden, shared-subset benchmarking systematically excludes
+  the genes where variant interpretation is most needed.
+------------------------------------------------------------------------------
+
+WROTE: step09_representativeness.csv, step09_coverage_matrix.csv,
+       step09_native_vs_shared.csv, step09_coverage_figure.{png,pdf}
+
+### STEP11_paired_modern_report
+[3] IS AlphaMissense STILL THE LEADER?
+    top method: AlphaMissense (API) (AUC 0.9832)
+    AlphaMissense rank 1 of 34 (AUC 0.9832)
+
+    comparison                                       dAUC   DeLong p     BH q   sig
+    AlphaMissense vs phactboost                    +0.0017   5.31e-01   0.5310    no
+    AlphaMissense vs metarnn                       +0.0039   1.75e-01   0.1801    no
+    AlphaMissense vs vest4                         +0.0136   7.58e-05   0.0001   yes
+    AlphaMissense vs clinpred                      +0.0145   8.10e-05   0.0001   yes
+    AlphaMissense vs varity_r                      +0.0151   7.97e-05   0.0001   yes
+    AlphaMissense vs gmvp                          +0.0169   6.04e-06   0.0000   yes
+    AlphaMissense vs varity_er                     +0.0182   2.65e-06   0.0000   yes
+    AlphaMissense vs bayesdel_add_af               +0.0188   2.25e-07   0.0000   yes
+    AlphaMissense vs SaProt                        +0.0226   9.19e-08   0.0000   yes
+    AlphaMissense vs bayesdel_no_af                +0.0246   5.72e-10   0.0000   yes
+    AlphaMissense vs REVEL                         +0.0277   4.35e-11   0.0000   yes
+    AlphaMissense vs CADD                          +0.0289   2.90e-10   0.0000   yes
+    AlphaMissense vs ESM-2 650M                    +0.0432   1.13e-16   0.0000   yes
+    AlphaMissense vs primateai                     +0.0459   2.23e-15   0.0000   yes
+    AlphaMissense vs mvp                           +0.0474   1.32e-13   0.0000   yes
+    AlphaMissense vs deogen2                       +0.0480   5.58e-15   0.0000   yes
+    AlphaMissense vs esm1b                         +0.0551   5.99e-20   0.0000   yes
+    AlphaMissense vs mutpred                       +0.0553   5.56e-21   0.0000   yes
+    AlphaMissense vs m_cap                         +0.0699   2.13e-22   0.0000   yes
+    AlphaMissense vs sift4g                        +0.0854   4.40e-24   0.0000   yes
+    AlphaMissense vs provean                       +0.0863   3.10e-27   0.0000   yes
+    AlphaMissense vs PolyPhen-2                    +0.0946   1.84e-28   0.0000   yes
+    AlphaMissense vs SIFT                          +0.0963   4.91e-27   0.0000   yes
+    AlphaMissense vs mpc                           +0.1123   6.68e-40   0.0000   yes
+    AlphaMissense vs ESM-2 150M                    +0.1132   4.66e-40   0.0000   yes
+    AlphaMissense vs ESM-1v                        +0.1158   8.72e-41   0.0000   yes
+    AlphaMissense vs metalr                        +0.1237   6.54e-43   0.0000   yes
+    AlphaMissense vs EVE                           +0.1293   5.73e-40   0.0000   yes
+    AlphaMissense vs mutationassessor              +0.1384   1.99e-42   0.0000   yes
+    AlphaMissense vs mutformer                     +0.1496   4.70e-49   0.0000   yes
+    AlphaMissense vs list_s2                       +0.1588   2.55e-54   0.0000   yes
+    AlphaMissense vs metasvm                       +0.1623   8.81e-37   0.0000   yes
+    AlphaMissense vs fathmm                        +0.2054   4.42e-69   0.0000   yes
+
+    methods significantly BETTER than AlphaMissense: NONE
+    statistically indistinguishable: ['phactboost', 'metarnn']
+    significantly worse: 31 of 33
+
+    Your submitted manuscript claimed AlphaMissense significantly
+    outperformed ALL other methods. Against this expanded field that
+    claim must be revised to name the methods it ties with.
+
+[4] WHERE DO PROTEIN LANGUAGE MODELS SIT NOW?
+    SaProt                       rank 10/34  AUC 0.9605
+    ESM-2 650M                   rank 14/34  AUC 0.9400
+    ESM-2 150M                   rank 26/34  AUC 0.8700
+    ESM-1v                       rank 27/34  AUC 0.8674
+    esm1b                        rank 18/34  AUC 0.9281
+
+    best pLM rank: 10
+    supervised methods above it: 9
+    This is the honest current position of unsupervised pLMs against a
+    contemporary supervised field.
+
+WROTE: step11_ranking.csv, step11_vs_alphamissense.csv
+
+### STEP08_review_stars_report
+AlphaMissense  0.969  0.971  0.976  0.979
+CADD           0.934  0.935  0.924  0.940
+ESM-1v         0.778  0.776  0.770  0.863
+ESM-2 150M     0.817  0.819  0.831  0.897
+ESM-2 650M     0.916  0.919  0.938  0.950
+EVE            0.851  0.855  0.874  0.856
+PolyPhen-2     0.867  0.869  0.857  0.856
+REVEL          0.930  0.932  0.932  0.952
+SIFT           0.868  0.871  0.872  0.857
+SaProt         0.939  0.943  0.959  0.968
+
+    change from >=0 to >=2 stars: median +0.0048, 7/10 methods improved
+    Wilcoxon across methods: p=0.2324
+    change from >=0 to >=3 stars: median +0.0156, 8/10 methods improved
+
+[5] IS ANY CHANGE DUE TO LABEL QUALITY OR GENE COMPOSITION?
+    Restrict to genes present at ALL star levels, then repeat.
+    genes with >=5P and >=5B at every threshold: ['APC', 'ATM', 'BRAF', 'BRCA1', 'BRCA2', 'PTEN', 'TP53', 'VHL']
+    n = 8
+
+    method               >=0*      >=1*      >=2*      >=3*
+    AlphaMissense       0.972     0.974     0.979     0.978
+    SaProt              0.963     0.965     0.974     0.969
+    REVEL               0.944     0.945     0.949     0.951
+    ESM-2 650M          0.929     0.932     0.950     0.949
+    CADD                0.949     0.952     0.944     0.941
+    SIFT                0.859     0.861     0.872     0.858
+    PolyPhen-2          0.866     0.869     0.874     0.858
+    ESM-2 150M          0.862     0.866     0.882     0.896
+    ESM-1v              0.829     0.832     0.831     0.862
+    EVE                 0.835     0.838     0.867     0.860
+
+    Stable rows here mean label quality does not drive performance;
+    changes in section 4 would then reflect which genes get reviewed.
+
+[6] KEY PAIRWISE COMPARISONS ON >=2 STAR VARIANTS
+    fully-shared, >=2 stars: n=1258  genes=18
+    comparison                         AUC A   AUC B    delta   DeLong p
+    AlphaMissense vs SaProt            0.986   0.970   +0.017   4.69e-05
+    SaProt vs REVEL                    0.970   0.960   +0.010   7.06e-02
+    SaProt vs ESM-2 650M               0.970   0.959   +0.011   2.60e-02
+    REVEL vs ESM-2 650M                0.960   0.959   +0.001   8.73e-01
+    ESM-2 650M vs ESM-2 150M           0.959   0.861   +0.097   5.03e-28
+    AlphaMissense vs REVEL             0.986   0.960   +0.026   8.61e-09
+
+    Compare with the full-benchmark values (Step 2). If SaProt vs
+    ESM-2 650M is still non-significant here, the retraction of that
+    claim holds regardless of label quality.
+
+[7] SUMMARY
+------------------------------------------------------------------------------
+  Report: the ranking was/was not stable when restricted to variants with
+  multiple-submitter or expert-panel review, and state explicitly that
+  higher-star strata are enriched for well-studied genes, so the
+  comparison is confounded with gene composition unless restricted
+  (section 5).
+------------------------------------------------------------------------------
+
+WROTE: step08_auc_by_stars.csv, step08_rank_stability.csv,
+       step08_highconf_delong.csv
+
+### STEP12B_balanced_report
+BRCA1                  3.5             16.6 -13.1
+
+    Genes over-represented among newly deposited variants are the long
+    tumour suppressors - the same genes with poor predictor coverage.
+
+[4] WITHIN-GENE PROSPECTIVE TEST
+    Restrict to genes with >=15 prospective and >=15 retrospective variants.
+    eligible genes: ['ALK', 'ATM', 'BRCA1', 'BRCA2', 'EGFR', 'KIT', 'MET', 'NF1', 'PTEN', 'RB1', 'RET', 'STK11', 'TP53', 'TP63', 'TSC1', 'TSC2', 'VHL', 'WT1']
+          method       family  n_genes  median_drop      p
+         mutpred   supervised       16       0.0307 0.0833
+   AlphaMissense   supervised       17       0.0195 0.2146
+            gmvp   supervised       18       0.0186 0.1239
+           vest4   supervised       18       0.0160 0.1488
+         deogen2   supervised       16       0.0149 0.1439
+      ESM-2 650M unsupervised       18       0.0131 0.2462
+          SaProt unsupervised       15       0.0116 0.5936
+       primateai   supervised       18       0.0091 0.3247
+       varity_er   supervised       16       0.0089 0.1914
+        varity_r   supervised       16       0.0071 0.3066
+           m_cap   supervised       18       0.0071 0.4423
+       mutformer   supervised       18       0.0069 0.4080
+             EVE unsupervised       14       0.0062 0.7532
+mutationassessor   supervised       16       0.0048 0.9799
+         metarnn   supervised       18       0.0039 0.1094
+ bayesdel_add_af   supervised       18       0.0026 0.0330
+             mvp   supervised       18       0.0021 0.3927
+      phactboost   supervised       16       0.0020 0.1578
+            CADD   supervised       18       0.0020 0.6791
+        clinpred   supervised       18       0.0000 0.3635
+  bayesdel_no_af   supervised       18       0.0000 0.8647
+           REVEL   supervised       18       0.0000 0.3519
+      PolyPhen-2   supervised       17      -0.0032 0.8647
+         provean unsupervised       18      -0.0034 0.9323
+           esm1b unsupervised       17      -0.0052 0.8647
+          sift4g unsupervised       18      -0.0057 0.3927
+             mpc   supervised       16      -0.0072 0.4954
+          fathmm unsupervised       18      -0.0083 0.5228
+            SIFT unsupervised       18      -0.0104 0.3259
+          ESM-1v unsupervised       18      -0.0135 0.5540
+      ESM-2 150M unsupervised       18      -0.0141 0.4423
+         list_s2   supervised       17      -0.0291 0.3529
+          metalr   supervised       18      -0.0297 0.5014
+         metasvm   supervised       18      -0.0343 0.3942
+
+    supervised median=+0.0033  unsupervised=-0.0055  p=0.0500
+
+[5] CONCLUSION FOR THE MANUSCRIPT
+------------------------------------------------------------------------------
+  Using an archived ClinVar release (December 2022) we identified
+  1019 variants absent from that release, providing a
+  genuinely held-out test rather than stratification by re-curation date.
+  After matching class balance, supervised predictors showed no greater
+  performance loss on these variants than unsupervised models, and the
+  leading tier was unchanged (AlphaMissense and PHACTboost differed by
+  0.0000 AUC on 469 shared prospective variants). We therefore find no
+  evidence that the advantage of supervised predictors on this benchmark
+  reflects training-data overlap.
+------------------------------------------------------------------------------
+
+WROTE: step12b_matched_prospective.csv, step12b_within_gene.csv
+
+### STEP07_calibration_report
+      ESM-1v           0.797    0.549   0.2334   0.2320
+      EVE              0.809    0.322   0.1900   0.1086
+
+    disordered (n=811, 13.8% pathogenic)
+      method             ROC  Se@95Sp    Brier      ECE
+      AlphaMissense    0.919    0.716   0.0524   0.0467
+      SaProt           0.767    0.518   0.1023   0.1492
+      REVEL            0.839    0.550   0.3961   0.5283
+      ESM-2 650M       0.772    0.545   0.1027   0.1615
+      CADD             0.932    0.577   0.1916   0.3045
+      SIFT             0.816    0.000   0.2276   0.3248
+      PolyPhen-2       0.781    0.000   0.2168   0.2667
+      ESM-2 150M       0.716    0.420   0.1125   0.1476
+      ESM-1v           0.815    0.625   0.1258   0.2496
+      EVE              0.800    0.221   0.2075   0.2822
+
+    Se@95Sp change, ordered -> disordered:
+stratum        ordered  disordered   drop        family
+method                                                 
+SaProt           0.755       0.518  0.237  unsupervised
+REVEL            0.728       0.550  0.178    supervised
+ESM-2 150M       0.550       0.420  0.130  unsupervised
+EVE              0.348       0.221  0.127  unsupervised
+AlphaMissense    0.836       0.716  0.120    supervised
+ESM-2 650M       0.567       0.545  0.022  unsupervised
+PolyPhen-2       0.000       0.000  0.000    supervised
+SIFT             0.000       0.000  0.000  unsupervised
+CADD             0.463       0.577 -0.114    supervised
+ESM-1v           0.492       0.625 -0.133  unsupervised
+
+      unsupervised median drop=+0.074  supervised=+0.060  Mann-Whitney p=0.8307
+      If unsupervised methods lose more SENSITIVITY at fixed
+      specificity, the Step 6g effect has direct clinical
+      consequence: more missed pathogenic variants in
+      disordered regions.
+
+    ECE by stratum and family:
+                            ece   brier
+stratum    family                      
+disordered supervised    0.2866  0.2142
+           unsupervised  0.2191  0.1464
+flexible   supervised    0.1488  0.1750
+           unsupervised  0.1535  0.1939
+ordered    supervised    0.0769  0.0838
+           unsupervised  0.2351  0.1729
+
+[5] SUMMARY FOR THE MANUSCRIPT
+------------------------------------------------------------------------------
+  - Report ROC-AUC, PR-AUC, MCC, balanced accuracy, Brier, ECE and
+    sensitivity at 95% specificity for all ten methods (Table).
+  - State that PPV depends on this benchmark's 52% prevalence and does
+    not transfer to clinical panels.
+  - Report the indeterminate-zone fraction for methods with published
+    two-sided thresholds; it is a practical limitation rarely quantified.
+  - Link section 4 to the disorder finding: the accuracy gap translates
+    into lost sensitivity at clinically usable specificity.
+------------------------------------------------------------------------------
+
+WROTE: step07_clinical_metrics.csv, step07_calibration.csv,
+       step07_threshold_performance.csv, step07_by_stratum.csv
+
+### step19_missingness_design.csv
+retained,log_len,pathogenic,stars,tsg,af_model,eval_year,gene
+0,3.4531653925258574,1,2,1,0,34.0,NF1
+0,3.4531653925258574,1,0,1,0,0.0,NF1
+0,3.4531653925258574,1,0,1,0,0.0,NF1
+0,3.4531653925258574,1,2,1,0,33.0,NF1
+0,3.4531653925258574,1,2,1,0,33.0,NF1
+1,3.4531653925258574,1,2,1,0,34.0,NF1
+1,3.4531653925258574,1,2,1,0,34.0,NF1
+0,3.4531653925258574,1,0,1,0,11.0,NF1
+1,3.4531653925258574,1,2,1,0,31.0,NF1
+0,3.4531653925258574,1,2,1,0,33.0,NF1
+0,3.4531653925258574,1,2,1,0,33.0,NF1
+0,3.4537768596904423,0,3,1,0,31.0,APC
+0,3.4537768596904423,1,0,1,0,4.0,APC
+0,3.4537768596904423,0,2,1,0,34.0,APC
+1,2.3283796034387376,1,3,1,1,32.0,VHL
+1,2.3283796034387376,1,2,1,1,33.0,VHL
+1,2.3283796034387376,1,2,1,1,30.0,VHL
+1,2.3283796034387376,1,0,1,1,3.0,VHL
+0,2.3283796034387376,1,0,1,1,2.0,VHL
+1,2.3283796034387376,1,2,1,1,33.0,VHL
+1,2.3283796034387376,1,2,1,1,33.0,VHL
+1,2.3283796034387376,1,2,1,1,32.0,VHL
+1,2.3283796034387376,1,3,1,1,32.0,VHL
+1,2.3283796034387376,1,2,1,1,32.0,VHL
+0,2.3283796034387376,1,2,1,1,33.0,VHL
+0,2.3283796034387376,1,1,1,1,33.0,VHL
+1,2.3283796034387376,1,2,1,1,32.0,VHL
+1,2.3283796034387376,0,3,1,1,32.0,VHL
+1,2.3283796034387376,1,1,1,1,28.0,VHL
+1,2.3283796034387376,1,2,1,1,33.0,VHL
+1,2.3283796034387376,1,2,1,1,34.0,VHL
+1,2.3283796034387376,1,2,1,1,33.0,VHL
+0,3.485153349903652,1,3,1,0,33.0,ATM
+0,3.485153349903652,1,3,1,0,30.0,ATM
+0,3.485153349903652,0,3,1,0,30.0,ATM
+0,3.485153349903652,1,1,1,0,31.0,ATM
+0,3.485153349903652,1,2,1,0,33.0,ATM
+0,3.485153349903652,0,3,1,0,30.0,ATM
+0,2.717670503002262,1,2,1,1,33.0,WT1
+
+### step28_native_ranking.csv
+method,n_native,cov,genes_native,micro_native,macro_native,n_genes_macro,micro_shared34,rank_shared,rank_native_micro,rank_native_macro,rshift
+AlphaMissense (API),4184,96.94161260426321,23,0.9694100166868584,0.9603128932661227,21,0.9831834492779148,1.0,2.0,5.0,-4.0
+phactboost,3522,81.60333642261354,22,0.9717282236784275,0.9688944811600179,20,0.9815002348244687,2.0,1.0,4.0,-2.0
+metarnn,4288,99.35125115848007,24,0.9690605733710821,0.9810299415737159,22,0.9792987554303159,3.0,3.0,1.0,2.0
+vest4,4211,97.56719184430028,24,0.9535677378303858,0.9512092309814212,22,0.9696058251144768,4.0,9.0,7.0,-3.0
+clinpred,4287,99.32808155699722,24,0.9649001239870216,0.9737682261182822,22,0.9687087222613596,5.0,4.0,2.0,3.0
+varity_r,3521,81.58016682113067,22,0.957137451329901,0.9542543528918722,20,0.9681198265234237,6.0,5.0,6.0,0.0
+gmvp,4262,98.74884151992586,24,0.9548594000288838,0.9361303090378947,21,0.9662916813431961,7.0,6.0,12.0,-5.0
+varity_er,3521,81.58016682113067,22,0.9545272735118483,0.9466333305041044,20,0.9649973949160503,8.0,8.0,8.0,0.0
+bayesdel_add_af,4287,99.32808155699722,24,0.9548426846567696,0.9725033437847066,22,0.9643452066455325,9.0,7.0,3.0,6.0
+SaProt,2837,65.7321594068582,21,0.9389938829544419,0.9071198265604036,17,0.9605476546906189,10.0,10.0,20.0,-10.0
+bayesdel_no_af,4287,99.32808155699722,24,0.9356070461236079,0.9436264696767958,22,0.9585553158389103,11.0,11.0,10.0,1.0
+REVEL,4287,99.32808155699722,24,0.929578967094411,0.9461287450258744,22,0.9554613200070449,12.0,13.0,9.0,3.0
+CADD,4288,99.35125115848007,24,0.9337465617837843,0.9275454718416856,22,0.9542587618879887,13.0,12.0,13.0,0.0
+ESM-2 650M,4316,100.0,24,0.9162159372419489,0.9018354001527071,22,0.9400151902078198,14.0,16.0,22.0,-8.0
+primateai,4243,98.30861909175162,24,0.9180167588447605,0.8701537483831782,22,0.9372358224727018,15.0,14.0,28.0,-13.0
+mvp,4246,98.37812789620018,24,0.8895747007878217,0.9127453794427217,22,0.9358048608665024,16.0,20.0,17.0,-1.0
+deogen2,3532,81.83503243744208,23,0.8858257949154443,0.9196826120746806,20,0.9352031231654336,17.0,22.0,14.0,3.0
+esm1b,3573,82.78498609823912,23,0.9167270243983197,0.9126287298252043,20,0.9281299533286369,18.0,15.0,18.0,0.0
+mutpred,3564,82.57645968489342,24,0.9019424048492549,0.9161821716248464,18,0.9278446782904778,19.0,18.0,15.0,4.0
+m_cap,4169,96.59406858202038,24,0.9072741008740012,0.8838541287206403,21,0.9133204179875543,20.0,17.0,27.0,-7.0
+sift4g,4211,97.56719184430028,24,0.8876444626957946,0.8898746915010083,22,0.8978027401080193,21.0,21.0,26.0,-5.0
+provean,4216,97.68303985171455,24,0.8897681789735763,0.9018785372448472,22,0.8968946298579311,22.0,19.0,21.0,1.0
+PolyPhen-2,3572,82.76181649675625,23,0.8671971943048712,0.9144500045384113,20,0.8886271574498061,23.0,25.0,16.0,7.0
+SIFT,4164,96.47822057460611,24,0.8681639904023625,0.9018316431201576,22,0.8868540492544323,24.0,24.0,23.0,1.0
+mpc,3712,86.00556070435589,21,0.878590620420127,0.8964560441666822,19,0.8708850680990958,25.0,23.0,25.0,0.0
+ESM-2 150M,4316,100.0,24,0.8171139554087531,0.8144982388419979,22,0.8699916343783023,26.0,31.0,32.0,-6.0
+ESM-1v,4316,100.0,24,0.7784130496490503,0.8123508975797762,22,0.8673773775977458,27.0,33.0,33.0,-6.0
+metalr,4287,99.32808155699722,24,0.8316831510571582,0.899027459927649,22,0.8594786529881414,28.0,29.0,24.0,4.0
+EVE,3046,70.57460611677479,20,0.8511331805449452,0.9406244448854116,13,0.85392450393331,29.0,26.0,11.0,18.0
+mutationassessor,3424,79.33271547729379,21,0.8413050974735814,0.8250372197504963,19,0.8447846953152519,30.0,27.0,31.0,-1.0
+mutformer,4281,99.1890639481001,24,0.8222135380022147,0.9103149312597107,22,0.833559902254315,31.0,30.0,19.0,12.0
+list_s2,3538,81.9740500463392,22,0.8167655324676608,0.8411427948373529,20,0.8243705603498884,32.0,32.0,30.0,2.0
+metasvm,4287,99.32808155699722,24,0.8367832885541893,0.8484907266415047,22,0.8208848846424799,33.0,28.0,29.0,4.0
+fathmm,4216,97.68303985171455,24,0.7330692761727244,0.7918817476381643,22,0.7778083538804743,34.0,34.0,34.0,0.0
+
+### step11_ranking.csv
+method,col,auc,lo,hi,rank
+AlphaMissense (API),s_alphamissense,0.9831834492779148,0.9726143350392038,0.9903270673506541,1
+phactboost,s_new_phactboost,0.9815002348244687,0.973123730093365,0.990997642296196,2
+metarnn,s_new_metarnn,0.9792987554303159,0.9707852599069023,0.9911985831088037,3
+vest4,s_new_vest4,0.9696058251144768,0.9529374412880877,0.9845480167276465,4
+clinpred,s_new_clinpred,0.9687087222613596,0.9577501617765568,0.9838332552830391,5
+varity_r,s_new_varity_r,0.9681198265234237,0.9460656524681818,0.9808902476855453,6
+gmvp,s_new_gmvp,0.9662916813431961,0.9350814866017336,0.984119527757217,7
+varity_er,s_new_varity_er,0.9649973949160503,0.9469504251578469,0.974376999237472,8
+bayesdel_add_af,s_new_bayesdel_add_af,0.9643452066455325,0.9481868797805701,0.9861373407518902,9
+SaProt,s_saprot,0.9605476546906189,0.936308564288593,0.9732798918217307,10
+bayesdel_no_af,s_new_bayesdel_no_af,0.9585553158389103,0.9388920560765562,0.9816933508850861,11
+REVEL,s_revel,0.9554613200070449,0.9280862832638522,0.9827861235422268,12
+CADD,s_cadd,0.9542587618879887,0.9176785172728583,0.9807299044439376,13
+ESM-2 650M,s_esm2_650m,0.9400151902078198,0.9017576954109606,0.9667064073438584,14
+primateai,s_new_primateai,0.9372358224727018,0.8818347878866314,0.9717484522209175,15
+mvp,s_new_mvp,0.9358048608665024,0.8930123950785879,0.9652137450702373,16
+deogen2,s_new_deogen2,0.9352031231654336,0.9060208071747203,0.9679211130111502,17
+esm1b,s_new_esm1b,0.9281299533286369,0.8509977814745607,0.9707667237401147,18
+mutpred,s_new_mutpred,0.9278446782904778,0.8859640295541448,0.9524107904572099,19
+m_cap,s_new_m_cap,0.9133204179875543,0.8776394215806451,0.9697143180528008,20
+sift4g,s_new_sift4g,0.8978027401080193,0.8746926721831183,0.9332572529471552,21
+provean,s_new_provean,0.8968946298579311,0.856699292442156,0.9530480001561689,22
+PolyPhen-2,s_polyphen2,0.8886271574498061,0.8626233157557233,0.9354124746833964,23
+SIFT,s_sift,0.8868540492544323,0.8487120759379835,0.9562632175948038,24
+mpc,s_new_mpc,0.8708850680990958,0.768675419130204,0.9462671247065856,25
+ESM-2 150M,s_esm2_150m,0.8699916343783023,0.7936746653653364,0.9284585120563739,26
+ESM-1v,s_esm1v,0.8673773775977458,0.7227034785680092,0.9594291242503227,27
+metalr,s_new_metalr,0.8594786529881414,0.7755380053778467,0.9357637290894019,28
+EVE,s_eve,0.85392450393331,0.7905464588932105,0.9329468185383029,29
+mutationassessor,s_new_mutationassessor,0.8447846953152519,0.7695637122410822,0.9298037786928285,30
+mutformer,s_new_mutformer,0.833559902254315,0.7047230383999015,0.9463298435625733,31
+list_s2,s_new_list_s2,0.8243705603498884,0.7457013058768983,0.8853724577176314,32
+metasvm,s_new_metasvm,0.8208848846424799,0.623752294392946,0.9427920793097958,33
+fathmm,s_new_fathmm,0.7778083538804743,0.6704722867712142,0.8770130543749107,34
+
+### step02_micro_macro_auc.csv
+view,method,n,n_genes,micro_auc,pr_auc,macro_mean,macro_median,macro_sd,macro_minus_micro
+V2_shared10,AlphaMissense,2307,10,0.9761570491362235,0.9835014269463827,0.9666508181861498,0.9745869957178273,0.03459813795354174,-0.009506230950073635
+V2_shared10,SaProt,2307,10,0.94822675735559,0.9676896553188133,0.9112862719508945,0.9268480362230361,0.0712756100272809,-0.03694048540469552
+V2_shared10,REVEL,2307,10,0.9466036493066131,0.9605684162951783,0.9602309502399715,0.9687672675907969,0.03619026370648754,0.0136273009333584
+V2_shared10,ESM-2 650M,2307,10,0.9324850445224065,0.955889483410588,0.8960339509947628,0.8846612039079735,0.06232210973362683,-0.03645109352764375
+V2_shared10,CADD,2307,10,0.9234151213832793,0.9294192379218357,0.935010389564597,0.9610674287398425,0.06734780951473196,0.01159526818131773
+V2_shared10,SIFT,2307,10,0.8769754450307923,0.8756150155902854,0.924481593637674,0.9264493676917849,0.050033495808889696,0.04750614860688174
+V2_shared10,PolyPhen-2,2307,10,0.8645236280311029,0.8611943508610076,0.8962220236691953,0.9197536945812808,0.10696702868796584,0.0316983956380924
+V2_shared10,ESM-2 150M,2307,10,0.8455840173914926,0.9080187316024793,0.7919323263152351,0.8110509031198687,0.1065151203903781,-0.053651691076257446
+V2_shared10,ESM-1v,2307,10,0.8274503558545534,0.8968032606677614,0.8043646373190185,0.8678257704353216,0.1838946222343995,-0.02308571853553487
+V2_shared10,EVE,2307,10,0.8541301702504666,0.8840246541635929,0.9496164404379641,0.9508362661303837,0.03362919089392233,0.09548627018749756
+V3_esm_all_genes,ESM-2 650M,4316,22,0.9162159372419489,0.9323476002747094,0.9018354001527071,0.9048337283631401,0.06998584849308571,-0.014380537089241807
+V3_esm_all_genes,ESM-2 150M,4316,22,0.8171139554087531,0.8682420000975803,0.8144982388419977,0.8473398903979665,0.11636515802174234,-0.0026157165667554105
+V3_esm_all_genes,ESM-1v,4316,22,0.7784130496490503,0.8393661778865749,0.8123508975797763,0.8711124325221868,0.16339099716218178,0.03393784793072596
+
+### step02_per_gene_wilcoxon.csv
+view,comparison,n_genes,median_delta,wins,losses,wilcoxon_p
+V2_shared10,AlphaMissense vs SaProt,10,0.03866216572098935,8,2,0.01953125
+V2_shared10,SaProt vs REVEL,10,-0.03417049106704284,3,7,0.083984375
+V2_shared10,SaProt vs ESM-2 650M,10,-0.007863628666723355,4,6,0.6953125
+V2_shared10,REVEL vs ESM-2 650M,10,0.0512105488271577,8,2,0.01953125
+V2_shared10,ESM-2 650M vs ESM-2 150M,10,0.06627450980392163,10,0,0.001953125
+V2_shared10,AlphaMissense vs REVEL,10,0.006590443558612491,7,3,0.275390625
+V3_esm_all_genes,ESM-2 650M vs ESM-2 150M,22,0.06693766937669376,20,2,6.67572021484375e-06
+V3_esm_all_genes,ESM-2 650M vs ESM-1v,22,0.0526622030926191,17,5,0.0016727447509765625
+V3_esm_all_genes,ESM-2 150M vs ESM-1v,22,-0.005361036649715267,11,11,0.6101517677307129
+
+### log: step19_missingness
+------------------------------------------------------------------------
+term                               OR                95% CI          P
+log_len                         4.551       [1.213, 17.072]     0.0247
+pathogenic                      1.991        [0.977, 4.059]     0.0579
+stars                           1.268        [0.964, 1.666]     0.0895
+tsg                             4.059       [1.061, 15.528]     0.0407
+eval_year                       1.021        [0.977, 1.067]      0.365
+af_model                      280.187    [47.748, 1644.162]   4.32e-10
+  pseudo-R2 = 0.466   n = 4316   clusters = 24
+
+[MODEL 3 restricted to proteins with an AlphaFold model: n=2827, 20 genes, retained=2236]
+
+------------------------------------------------------------------------
+MODEL 3: AF-modelled proteins only — is retention still non-random?
+------------------------------------------------------------------------
+term                               OR                95% CI          P
+log_len                         4.157       [1.153, 14.983]     0.0294
+pathogenic                      1.512        [0.734, 3.115]      0.262
+stars                           1.365        [1.007, 1.852]     0.0453
+tsg                             4.029       [1.063, 15.271]     0.0403
+eval_year                       1.004        [0.961, 1.049]      0.847
+  pseudo-R2 = 0.091   n = 2827   clusters = 20
+
+------------------------------------------------------------------------
+RETENTION BY LENGTH DECILE (observed)
+------------------------------------------------------------------------
+       n  len_lo  len_hi   ret
+dec                           
+0    652   156.0   393.0  78.5
+1    246   403.0   403.0  95.1
+2    438   433.0   928.0  56.6
+3    433   976.0  1390.0  82.7
+4    475  1620.0  1807.0  71.2
+5    583  1863.0  1863.0  93.7
+6    469  2839.0  2839.0  15.1
+7    323  2843.0  3056.0   0.0
+8    697  3418.0  3418.0   0.0
+
+[saved] results/step19_missingness_design.csv
+========================================================================
+
+### log: step20_threshold
+2  1058  1620  1863  83.6
+3   792  2839  3056   9.0
+4   697  3418  3418   0.0
+
+--- threshold split ---
+modelled (<=2700aa):   2827 variants, 20 genes, retained 2236 (79.1%)
+unmodelled (>2700aa):  1489 variants, 4 genes, retained 71 (4.8%)
+unmodelled genes: ['APC', 'ATM', 'BRCA2', 'NF1']
+
+--- among MODELLED proteins only (20 genes) ---
+Spearman length vs retention: rho=0.006  P=0.980
+              ret  length    n
+target_gene                   
+CDKN2A       14.3     156   49
+HRAS         86.5     189   37
+VHL          66.8     213  193
+TP53         92.2     393  373
+PTEN         95.1     403  246
+STK11        82.7     433   52
+MYCN         95.5     464   22
+WT1           0.0     522   72
+TP63         94.6     680   92
+BRAF         28.1     766  114
+RB1          75.6     928   86
+KIT          96.2     976   52
+RET          91.9    1114  111
+TSC1         92.9    1164   99
+EGFR         73.3    1210   60
+ERBB2         0.0    1255   31
+MET          87.5    1390   80
+ALK           0.0    1620   90
+TSC2         87.8    1807  385
+BRCA1        93.7    1863  583
+
+all 24 genes: rho=-0.348 P=0.0953   |   20 modelled genes: rho=0.006 P=0.980
+
+--- class composition, decomposed ---
+all            retained 58.3% path (n=2307)   excluded 44.5% path (n=2009)   chi2 P=1.44e-19
+modelled only  retained 57.3% path (n=2236)   excluded 53.5% path (n=591)   chi2 P=0.105
+========================================================================
+
+### log: step29_wildcluster
+==========================================================================
+STEP 29  SMALL-CLUSTER INFERENCE
+==========================================================================
+modelled subsample: n=2827  clusters=20
+
+--- analytic cluster-robust (as reported) ---
+  log_len        OR=  4.157  P=0.029
+  pathogenic     OR=  1.512  P=0.262
+  stars          OR=  1.365  P=0.045
+  tsg            OR=  4.029  P=0.040
+  eval_year      OR=  1.004  P=0.847
+
+--- wild-cluster bootstrap-t, Rademacher, B=999, null imposed ---
+  log_len        analytic P=0.029   wild-cluster P=0.177   (B_eff=999)
+  pathogenic     analytic P=0.262   wild-cluster P=0.260   (B_eff=999)
+  stars          analytic P=0.045   wild-cluster P=0.110   (B_eff=999)
+  tsg            analytic P=0.040   wild-cluster P=0.141   (B_eff=999)
+  eval_year      analytic P=0.847   wild-cluster P=0.871   (B_eff=999)
+
+--- gene-level permutation for the disorder family contrast ---
+  observed median difference = +0.0665
+  permutation P (20,000 draws) = 0.0414   [Mann-Whitney gave 0.025]
+==========================================================================
+
+### log: step30_resolved_vus
+
+--- archive 2020 ---
+  parsed 31839 rows with resolvable protein notation
+  ambiguous (VUS/conflicting) at archive time: 27078 distinct protein changes
+  resolved into current P/B benchmark: 899 variants (418 now pathogenic, 481 now benign)
+
+  method           n_scored  AUC_resolved  AUC_full    delta
+  AlphaMissense         893         0.957     0.969   -0.013
+  SaProt                561         0.949     0.939   +0.010
+  REVEL                 898         0.911     0.930   -0.019
+  ESM-2 650M            899         0.910     0.916   -0.006
+  CADD                  898         0.908     0.934   -0.026
+  SIFT                  886         0.848     0.868   -0.020
+  PolyPhen-2            716         0.846     0.867   -0.021
+  ESM-2 150M            899         0.817     0.817   +0.000
+  ESM-1v                899         0.776     0.778   -0.002
+  EVE                   634         0.840     0.851   -0.011
+  PHACTboost            712         0.956     0.972   -0.016
+  MetaRNN               898         0.954     0.969   -0.016
+
+--- archive 2022 ---
+  parsed 46559 rows with resolvable protein notation
+  ambiguous (VUS/conflicting) at archive time: 41039 distinct protein changes
+  resolved into current P/B benchmark: 932 variants (420 now pathogenic, 512 now benign)
+
+  method           n_scored  AUC_resolved  AUC_full    delta
+  AlphaMissense         923         0.953     0.969   -0.016
+  SaProt                508         0.948     0.939   +0.009
+  REVEL                 930         0.905     0.930   -0.025
+  ESM-2 650M            932         0.903     0.916   -0.013
+  CADD                  930         0.910     0.934   -0.024
+  SIFT                  915         0.844     0.868   -0.025
+  PolyPhen-2            710         0.836     0.867   -0.031
+  ESM-2 150M            932         0.805     0.817   -0.012
+  ESM-1v                932         0.767     0.778   -0.011
+  EVE                   617         0.825     0.851   -0.027
+  PHACTboost            705         0.949     0.972   -0.023
+  MetaRNN               930         0.943     0.969   -0.026
+
+========================================================================
+
+### updated figure files
+-rw-rw-r-- 1 raza raza  41423 12-10 16:19 Fig1_study_design.pdf
+-rw-rw-r-- 1 raza raza 269509 12-10 16:19 Fig1_study_design.png
+-rw-rw-r-- 1 raza raza  28709 08-08 19:12 Fig2_prott5.pdf
+-rw-rw-r-- 1 raza raza 183062 08-08 19:12 Fig2_prott5.png
+-rw-rw-r-- 1 raza raza  42766 12-10 16:19 Fig3_coverage_bias.pdf
+-rw-rw-r-- 1 raza raza 572063 12-10 16:19 Fig3_coverage_bias.png
+-rw-rw-r-- 1 raza raza  42671 12-10 16:21 Fig4_gene_aware.pdf
+-rw-rw-r-- 1 raza raza 372788 12-10 16:21 Fig4_gene_aware.png
+-rw-rw-r-- 1 raza raza  38531 12-10 16:21 Fig5_disorder.pdf
+-rw-rw-r-- 1 raza raza 358406 12-10 16:21 Fig5_disorder.png
+-rw-rw-r-- 1 raza raza  35282 08-08 18:08 Fig6_attention.pdf
+-rw-rw-r-- 1 raza raza 269022 08-08 18:09 Fig6_attention.png

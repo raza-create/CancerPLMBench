@@ -1,0 +1,4 @@
+view,n,genes,baseline_in,ci_lo,ci_hi,baseline_loo,n_below_in,n_methods
+full benchmark,4316,24,0.814,0.711,0.8619,0.7815,1,10
+ten-method shared subset,2307,18,0.7912,0.6816,0.8673,0.7378,0,10
+34-method intersection,1546,15,0.8481,0.7062,0.9052,0.8057,5,34
