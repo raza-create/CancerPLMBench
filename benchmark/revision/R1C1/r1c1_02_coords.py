@@ -2,7 +2,7 @@
 """Map benchmark variants to GRCh38 coordinates using ClinVar"""
 import re, numpy as np, pandas as pd
 from pathlib import Path
-B = Path.home() / 'p53_family_analysis/benchmark'
+B = Path(__file__).resolve().parents[2]
 OUT = B / 'revision/R1C1'
 VS = B / 'data/clinvar/variant_summary.txt.gz'
 m = pd.read_csv(B / 'results/master_scores.csv', low_memory=False, usecols=['target_gene', 'variant_id', 'position', 'wt_aa', 'mut_aa', 'label', 'clinvar_variation_id'])

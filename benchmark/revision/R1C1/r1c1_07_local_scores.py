@@ -2,7 +2,7 @@
 """Coordinate-keyed scores from the local dbNSFP 4.8a files"""
 import io, re, shutil, subprocess, pandas as pd
 from pathlib import Path
-B = Path.home() / 'p53_family_analysis/benchmark'
+B = Path(__file__).resolve().parents[2]
 OUT = B / 'revision/R1C1'
 Z = Path.home() / 'VariantBenchPy/data/dbnsfp48a'
 sh = lambda c: subprocess.run(c, shell=True, executable='/bin/bash', capture_output=True, text=True).stdout

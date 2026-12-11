@@ -2,7 +2,7 @@
 """Rebuild the score table from coordinate-keyed scores"""
 import json, re, numpy as np, pandas as pd
 from pathlib import Path
-B = Path.home() / 'p53_family_analysis/benchmark'
+B = Path(__file__).resolve().parents[2]
 OUT = B / 'revision/R1C1'
 m0 = pd.read_csv(B / 'results/master_scores.csv', low_memory=False)
 m = m0.copy()

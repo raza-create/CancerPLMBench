@@ -45,3 +45,7 @@ Code: MIT (see `LICENSE`).
 ## Pre-revision outputs
 
 `benchmark/results/pre_revision/` holds result tables produced before the coordinate-keyed score retrieval that were not regenerated. They are kept for reference and are superseded by the files in `benchmark/results/` and `benchmark/revision/`.
+
+## Running
+
+Scripts in `benchmark/revision/` use paths relative to the repository. Earlier scripts use the paths of the original analysis machine; to run them, place or link the repository at `~/p53_family_analysis` (for example `ln -s /path/to/CancerPLMBench ~/p53_family_analysis`).

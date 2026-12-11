@@ -6,7 +6,7 @@ from tqdm import tqdm
 from scipy.stats import spearmanr, wilcoxon
 from sklearn.metrics import roc_auc_score
 from transformers import EsmTokenizer, EsmForMaskedLM
-B = Path.home() / 'p53_family_analysis/benchmark'
+B = Path(__file__).resolve().parents[2]
 D = B / 'data'
 OUT = B / 'revision/R2C2'
 WINDOW = 1022

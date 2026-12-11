@@ -7,7 +7,7 @@ from matplotlib.ticker import MaxNLocator
 from scipy.stats import rankdata
 from sklearn.metrics import average_precision_score
 from pathlib import Path
-B = Path.home() / 'p53_family_analysis/benchmark'
+B = Path(__file__).resolve().parents[2]
 full = pd.read_csv(B / 'results/master_scores.csv', low_memory=False)
 M = {'AlphaMissense': 's_alphamissense', 'SaProt': 's_saprot', 'REVEL': 's_revel', 'ESM-2 650M': 's_esm2_650m', 'CADD': 's_cadd', 'SIFT': 's_sift', 'PolyPhen-2': 's_polyphen2', 'ESM-2 150M': 's_esm2_150m', 'ESM-1v': 's_esm1v', 'EVE': 's_eve'}
 m = full[full.in_shared_all.astype(str).str.lower().isin(['true', '1', '1.0'])].reset_index(drop=True)

@@ -4,7 +4,7 @@ import numpy as np, pandas as pd
 from pathlib import Path
 from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
-B = Path.home() / 'p53_family_analysis/benchmark'
+B = Path(__file__).resolve().parents[2]
 OUT = B / 'revision/R1C2'
 m = pd.read_csv(B / 'results/master_scores.csv', low_memory=False)
 TEN = {'AlphaMissense': 's_alphamissense', 'SaProt': 's_saprot', 'REVEL': 's_revel', 'ESM-2 650M': 's_esm2_650m', 'CADD': 's_cadd', 'SIFT': 's_sift', 'PolyPhen-2': 's_polyphen2', 'ESM-2 150M': 's_esm2_150m', 'ESM-1v': 's_esm1v', 'EVE': 's_eve'}

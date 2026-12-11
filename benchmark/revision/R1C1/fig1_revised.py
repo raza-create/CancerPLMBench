@@ -5,7 +5,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from pathlib import Path
-B = Path.home() / 'p53_family_analysis/benchmark'
+B = Path(__file__).resolve().parents[2]
 m = pd.read_csv(B / 'results/master_scores.csv', low_memory=False)
 shared = m.in_shared_all.astype(str).str.lower().isin(['true', '1', '1.0'])
 plm_am = m[['s_esm2_650m', 's_esm2_150m', 's_esm1v', 's_saprot', 's_alphamissense']].notna().all(axis=1)

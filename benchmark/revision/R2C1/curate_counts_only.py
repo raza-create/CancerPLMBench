@@ -17,7 +17,7 @@ def main():
     gene_stats = df_labeled.groupby('target_gene').agg(total=('variant_id', 'count'), pathogenic=('label', 'sum')).reset_index()
     gene_stats['benign'] = gene_stats['total'] - gene_stats['pathogenic']
     gene_stats['usable'] = (gene_stats['pathogenic'] >= 10) & (gene_stats['benign'] >= 10)
-    gene_stats.to_csv('/home/raza/p53_family_analysis/benchmark/revision/R2C1/gene_stats_all40.csv')
+    gene_stats.to_csv(str(Path(__file__).resolve().parents[2]) + '/revision/R2C1/gene_stats_all40.csv')
     raise SystemExit(0)
     usable_genes = gene_stats[gene_stats['usable']].sort_values('total', ascending=False)
     not_usable = gene_stats[~gene_stats['usable']].sort_values('total', ascending=False)

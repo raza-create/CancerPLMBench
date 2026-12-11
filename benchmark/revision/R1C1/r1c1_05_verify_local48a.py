@@ -2,7 +2,7 @@
 """Compare local dbNSFP 4.8a scores with MyVariant.info"""
 import io, re, subprocess, numpy as np, pandas as pd
 from pathlib import Path
-B = Path.home() / 'p53_family_analysis/benchmark'
+B = Path(__file__).resolve().parents[2]
 OUT = B / 'revision/R1C1'
 Z = Path.home() / 'VariantBenchPy/data/dbnsfp48a'
 ZIP = Z / 'dbNSFP4.8a.zip'

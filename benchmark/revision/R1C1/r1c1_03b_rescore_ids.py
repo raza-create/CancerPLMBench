@@ -3,7 +3,7 @@
 import io, re, json, time, subprocess, numpy as np, pandas as pd, requests
 from pathlib import Path
 from scipy.stats import spearmanr
-B = Path.home() / 'p53_family_analysis/benchmark'
+B = Path(__file__).resolve().parents[2]
 OUT = B / 'revision/R1C1'
 DB5 = Path.home() / 'VariantBenchPy/data/dbnsfp/dbNSFP5.3.1a_grch38.gz'
 AMF = Path.home() / 'VariantBenchPy/data/AlphaMissense_hg38.tsv.gz'
