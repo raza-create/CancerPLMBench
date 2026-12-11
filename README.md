@@ -1,11 +1,11 @@
 # CancerPLMBench
 
-Benchmark-design study of protein language models for cancer missense
-variant interpretation. Accompanies:
+Benchmark design shapes the evaluation of protein language models for missense variant effect
+prediction in cancer gene. Accompanies:
 
-**Benchmark Design Determines Conclusions About Protein Language Models in
-Cancer Variant Interpretation**
-Syed Raza Abbas, Zeeshan Abbas, Arifa Zahir, Mobeen Ur Rehman, Seung Won Lee.
+**Benchmark design shapes the evaluation of protein language models for missense variant effect
+prediction in cancer gene**
+Syed Raza Abbas, Zeeshan Abbas, Seung Won Lee.
 
 ## Contents
 
